@@ -1,0 +1,30 @@
+name: Build macOS package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  universal:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install Rust targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Build universal app and DMG
+        run: |
+          npm ci
+          node --test test/torrent-tree.test.js
+          npm run tauri -- build --target universal-apple-darwin --bundles app --no-sign
+          bash package-macos-dmg.sh universal-apple-darwin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LDM-Fast-macOS-universal
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error

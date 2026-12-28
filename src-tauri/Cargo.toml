@@ -1,0 +1,43 @@
+[package]
+name = "lsr-download"
+version = "0.4.64"
+description = "LDM Fast"
+authors = ["LSR"]
+edition = "2021"
+license-file = "../LICENSE"
+
+[lib]
+name = "lsr_download_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "socks"] }
+tokio = { version = "1", features = ["fs", "io-util", "time", "macros", "rt-multi-thread", "net", "process", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "9.10.0", default-features = false, features = ["deflate"] }
+sha2 = "0.11.3"
+dirs = "7.0.0"
+percent-encoding = "2.3"
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_Security"] }
+winreg = "0.56"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+flate2 = "1"
+tar = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
