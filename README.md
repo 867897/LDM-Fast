@@ -4,7 +4,7 @@
 
 <h1 align="center">LDM Fast</h1>
 
-<p align="center"><b>在 Windows 和 macOS 上，用一个队列管理文件、种子和视频下载。</b></p>
+<p align="center"><b>从 Hugging Face 下载大模型权重，也能保存 YouTube、B站、抖音、TikTok 和 X 视频。</b><br>Windows / macOS 下载管理器 · 多连接下载 · 断点续传 · BT 与磁力链</p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
@@ -17,24 +17,52 @@
 <p align="center">
   <strong><a href="https://ldmfast.com/#download">官网下载 Windows / macOS 客户端</a></strong>
   &nbsp; · &nbsp; <a href="https://ldmfast.com/#download">官网下载浏览器扩展</a>
+  &nbsp; · &nbsp; <a href="#hugging-face">Hugging Face 模型下载</a>
+  &nbsp; · &nbsp; <a href="#视频小工具">视频小工具</a>
   &nbsp; · &nbsp; <a href="docs/usage.md">使用指南</a>
 </p>
 
 ![下载队列示例，显示进度、速度和任务状态](docs/images/tasks-zh.png)
 
-## 第一次下载
+## 安装与激活
 
 1. 从官网选择 **Windows 便携版** 或 **macOS DMG**。在 Windows 上直接运行 EXE，在 Mac 上把应用拖入“应用程序”。
 2. 在客户端底部点击 **授权：未激活**，输入激活码。首次激活会向官网授权服务提交激活码和机器码哈希。自行编译的客户端也使用这项服务。
-3. 点击 **添加下载**，粘贴链接或导入种子。确认文件名和保存位置后开始下载。
-
-| 任务 | 可以怎么用 |
-| --- | --- |
-| 普通文件 | 粘贴 HTTP 或 HTTPS 直链。服务器支持分段并提供强 ETag 或 Last-Modified 时，可以并行下载、暂停后续传。 |
-| BT | 导入本地种子或粘贴磁力链，在目录树中搜索并勾选文件。翻页后仍保留选择。 |
-| 视频 | 粘贴视频页面、HLS 或 DASH 地址。视频和音频分开时，程序会调用 FFmpeg 合并。 |
 
 在左侧栏切换中英文。首次使用 BT 或视频功能时，客户端按需下载第三方组件，安装前校验 SHA-256。
+
+## Hugging Face
+
+下载公开模型时，在仓库的 **Files and versions** 里找到 `.safetensors`、`.gguf` 或 `config.json`，右键点击文件旁的下载按钮，选择“复制链接地址”。以 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B/tree/main) 为例，下面的链接指向约 1.50 GB 的权重文件。
+
+```text
+https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/model.safetensors
+```
+
+1. 点击 **添加下载**，粘贴链接，把 **下载模式** 设为 **普通文件**。
+2. 核对文件名 `model.safetensors` 和保存目录，点击 **开始下载**。
+3. 如果权重分成多个文件，逐个添加所需分片和索引文件，保留原文件名，放在同一目录。选择 GGUF 时，只下载需要的量化版本。
+
+**大文件续传**　保留含 `/resolve/` 的原始下载地址。服务器支持分段并提供强 ETag 或 Last-Modified 时，客户端可以多连接下载、暂停后续传。[分片、过期链接和续传说明](docs/usage.md#hugging-face)
+
+## 视频小工具
+
+![小工具页面，包含抖音、TikTok、YouTube 和 X 四个视频下载入口](docs/images/tools-zh.png)
+
+打开侧边栏的 **小工具**，选择视频站点。粘贴链接，点击 **解析视频**，选择可用的清晰度，确认文件名与保存位置，再点 **加入下载任务**。下次可从 **解析历史** 重新选择画质。
+
+| 站点 | 粘贴什么 | 下载方式 |
+| --- | --- | --- |
+| 抖音、TikTok | 含链接的分享文案、分享链接或抖音作品 ID | 有无平台水印的播放源时可直接保存。画面中原有的文字和标记会保留。 |
+| YouTube | 视频网址或分享短链 | 可按源站提供的画质选择分辨率。视频和音频分开时，FFmpeg 会将它们合并。 |
+| X / Twitter | 包含视频的帖子链接 | 粘贴单条帖子的地址，解析其中的视频并选择画质。 |
+| 哔哩哔哩（B站） | 视频页或 `b23.tv` 短链 | 用 **添加下载** 粘贴链接，或在视频页用[浏览器扩展](browser-extension/README.md)识别画质。 |
+
+### 其他下载方式
+
+- **HTTP / HTTPS**　在 **添加下载** 中粘贴文件直链。可设置连接数、同时运行的任务数和单任务限速。
+- **BT / 磁力链**　粘贴磁力链、种子链接或导入本地 `.torrent`，在目录树中搜索并勾选需要的文件。
+- **HLS / DASH**　在 **添加下载** 中粘贴 `.m3u8` 或 `.mpd` 地址，选择 **视频 / HLS / DASH**。可用画质取决于源站，DRM 内容不支持。
 
 <table>
 <tr>

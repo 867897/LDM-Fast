@@ -4,7 +4,7 @@
 
 <h1 align="center">LDM Fast</h1>
 
-<p align="center"><b>One download queue for files, torrents and videos on Windows and macOS.</b></p>
+<p align="center"><b>Download Hugging Face model files and videos from YouTube, Bilibili, Douyin, TikTok and X.</b><br>Windows &amp; macOS download manager · Parallel transfers · Resume support · BitTorrent &amp; magnets</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 
@@ -17,24 +17,52 @@
 <p align="center">
   <strong><a href="https://ldmfast.com/en/#download">Download for Windows and macOS</a></strong>
   &nbsp; · &nbsp; <a href="https://ldmfast.com/en/#download">Download the extension</a>
+  &nbsp; · &nbsp; <a href="#hugging-face">Hugging Face model files</a>
+  &nbsp; · &nbsp; <a href="#video-tools">Video tools</a>
   &nbsp; · &nbsp; <a href="docs/usage.en.md">User guide</a>
 </p>
 
 ![Sample queue showing task progress, speed and status](docs/images/tasks-en.png)
 
-## Your first download
+## Install and activate
 
 1. Choose the **Windows portable EXE** or **macOS DMG** on the official site. Run the EXE directly or drag the Mac app into Applications.
 2. Click **License: inactive** on the bottom bar and enter your activation code. First activation sends the code and a device ID hash to the official licensing service. Source builds use the same service.
-3. Click **Add download**. Paste a link or import a torrent, then confirm the filename and destination.
-
-| Task | How it works |
-| --- | --- |
-| Files | Paste an HTTP or HTTPS link. Servers that support ranges and provide a validator allow parallel downloads and resuming. |
-| BitTorrent | Open a torrent file or paste a magnet link. Search the folder tree and keep your selections across pages. |
-| Video | Paste a video page, HLS playlist or DASH manifest. FFmpeg combines separate audio and video streams. |
 
 Switch between English and Chinese in the sidebar. The app downloads additional components on demand for torrents and videos and checks their SHA-256 hashes before installation.
+
+## Hugging Face
+
+To download weights or a quantized model, open **Files and versions** in a public model repository. Right-click the download icon next to a `.safetensors`, `.gguf` or `config.json` file and copy the link. Here is a 1.50 GB example from [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B/tree/main).
+
+```text
+https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/model.safetensors
+```
+
+1. Click **Add download**, paste the URL and select **Regular file**.
+2. Check the filename `model.safetensors` and the destination, then click **Start download**.
+3. For sharded weights, add each required shard and its index separately. Keep the original filenames together in one folder. For GGUF, choose the quantization you need.
+
+**Resuming large files.** Keep the original `/resolve/` link. Parallel downloads and resuming depend on byte ranges and a strong ETag or Last-Modified value. [Shards, expired links and resuming](docs/usage.en.md#hugging-face)
+
+## Video tools
+
+![Tools showing the Douyin, TikTok, YouTube and X video options](docs/images/tools-en.png)
+
+Open **Tools** in the sidebar and choose a site. Paste a link, click **Parse video**, choose an available quality, check the filename and folder, then click **Add to downloads**. Open **Parse history** to pick a different quality later.
+
+| Site | What to paste | How it works |
+| --- | --- | --- |
+| Douyin and TikTok | A share link, text containing a link, or a Douyin video ID | The tools use streams that the site provides without a platform watermark. Text and logos embedded in the frames remain visible. |
+| YouTube | A video URL or short share link | Choose from the available resolutions. FFmpeg merges separate video and audio tracks. |
+| X / Twitter | The URL of a post containing video | Paste the individual post URL to identify its video and select a quality. |
+| Bilibili | A video page or `b23.tv` short link | Paste it into **Add download** or use the [browser extension](browser-extension/README.en.md) to detect qualities on the page. |
+
+### Other downloads
+
+- **HTTP and HTTPS** · Paste a direct URL. Set the connection count, queue concurrency and per-task speed limit in Settings.
+- **BitTorrent** · Paste a magnet link or torrent URL, or import a local `.torrent` file. Search the folder tree and select the files you want.
+- **HLS and DASH** · In **Add download**, paste a `.m3u8` or `.mpd` URL and choose **Video / HLS / DASH**. Qualities depend on the source. DRM is unsupported.
 
 <table>
 <tr>

@@ -26,6 +26,22 @@ Windows caches engines in `%LOCALAPPDATA%\LSRDownload\engines`. The task list li
 
 **Clipboard.** While the app is running, copying one HTTP link, magnet link or torrent path can bring up a new download prompt. Click the prompt to fill in the link and confirm to start. Turn off clipboard monitoring in Settings to disable this feature.
 
+## Hugging Face
+
+In the [Qwen3-0.6B file list](https://huggingface.co/Qwen/Qwen3-0.6B/tree/main), use the download icon beside `model.safetensors`. Check the path to see what you copied.
+
+| Path | What you get |
+| --- | --- |
+| `/tree/main/` | A directory listing for browsing the repository. |
+| `/blob/main/model.safetensors` | A file information page. Saving this URL can give you HTML. |
+| `/resolve/main/model.safetensors` | A link to the weights. Paste this in **Add download → Regular file**. |
+
+**Shards.** If the repository has `model.safetensors.index.json`, look at `weight_map` and add each distinct shard filename once. Keep the index and shards in their original folder structure. Your loader may also need `config.json` and tokenizer files. Each task downloads one file. The app does not sync a whole repository.
+
+**Resuming.** To keep all shards on the same revision while `main` changes, select a specific commit in the file browser before copying links. For a paused or failed task with an expired URL, open **Details → Resume with a new link**. Paste a fresh URL for the same revision and shard and click **Verify and resume**. The app checks the file size and available version metadata. Keep partial files until verification succeeds.
+
+**Access.** Use a public link that works without signing in. If you get HTTP 401 or 403, check access to the file first. The browser extension handles video sites and does not pass Hugging Face credentials to file downloads.
+
 ## Browser and video
 
 The [extension](../browser-extension/README.en.md) reads available qualities and sends the chosen task to the desktop app. The app can retain task cookies until completion or deletion. Site changes, account entitlements and region affect available streams.
